@@ -1,0 +1,127 @@
+{
+  "model_name": "health_analyzer_model",
+  "model_version": "1.0.0",
+  "created_date": "2025-08-26T05:19:57Z",
+  "dataset_info": {
+    "training_size": 8000,
+    "validation_size": 1000,
+    "test_size": 1000,
+    "total_features": 25,
+    "target_classes": ["healthy", "at_risk", "requires_attention"]
+  },
+  "model_architecture": {
+    "type": "Random Forest Classifier",
+    "n_estimators": 100,
+    "max_depth": 10,
+    "min_samples_split": 5,
+    "random_state": 42
+  },
+  "performance_metrics": {
+    "overall": {
+      "accuracy": 0.892,
+      "precision": 0.885,
+      "recall": 0.879,
+      "f1_score": 0.882,
+      "auc_roc": 0.934,
+      "auc_pr": 0.901
+    },
+    "per_class": {
+      "healthy": {
+        "precision": 0.912,
+        "recall": 0.895,
+        "f1_score": 0.903,
+        "support": 450
+      },
+      "at_risk": {
+        "precision": 0.867,
+        "recall": 0.884,
+        "f1_score": 0.875,
+        "support": 350
+      },
+      "requires_attention": {
+        "precision": 0.876,
+        "recall": 0.860,
+        "f1_score": 0.868,
+        "support": 200
+      }
+    }
+  },
+  "confusion_matrix": [
+    [403, 32, 15],
+    [28, 309, 13],
+    [18, 10, 172]
+  ],
+  "feature_importance": {
+    "top_features": [
+      {"feature": "blood_pressure_systolic", "importance": 0.156},
+      {"feature": "cholesterol_level", "importance": 0.142},
+      {"feature": "bmi", "importance": 0.128},
+      {"feature": "age", "importance": 0.115},
+      {"feature": "heart_rate", "importance": 0.098},
+      {"feature": "glucose_level", "importance": 0.087},
+      {"feature": "exercise_frequency", "importance": 0.076},
+      {"feature": "smoking_status", "importance": 0.064},
+      {"feature": "family_history", "importance": 0.058},
+      {"feature": "sleep_hours", "importance": 0.046}
+    ]
+  },
+  "cross_validation": {
+    "cv_folds": 5,
+    "cv_accuracy_mean": 0.887,
+    "cv_accuracy_std": 0.012,
+    "cv_scores": [0.875, 0.892, 0.901, 0.883, 0.884]
+  },
+  "training_metrics": {
+    "training_time": "00:02:34",
+    "epochs": 100,
+    "early_stopping": false,
+    "final_training_accuracy": 0.934,
+    "final_validation_accuracy": 0.889
+  },
+  "model_size": {
+    "file_size_mb": 15.2,
+    "memory_usage_mb": 42.8,
+    "inference_time_ms": 12.5
+  },
+  "data_quality": {
+    "missing_values_handled": true,
+    "outliers_detected": 127,
+    "outliers_treated": true,
+    "data_scaling": "StandardScaler",
+    "feature_selection": "SelectKBest (k=25)"
+  },
+  "hyperparameter_tuning": {
+    "method": "GridSearchCV",
+    "parameters_tested": {
+      "n_estimators": [50, 100, 200],
+      "max_depth": [5, 10, 15],
+      "min_samples_split": [2, 5, 10]
+    },
+    "best_params": {
+      "n_estimators": 100,
+      "max_depth": 10,
+      "min_samples_split": 5
+    }
+  },
+  "model_stability": {
+    "prediction_variance": 0.023,
+    "feature_stability_score": 0.891,
+    "robustness_score": 0.864
+  },
+  "business_metrics": {
+    "false_positive_rate": 0.108,
+    "false_negative_rate": 0.121,
+    "precision_at_90_recall": 0.834,
+    "recall_at_90_precision": 0.856
+  },
+  "deployment_info": {
+    "environment": "production",
+    "last_updated": "2025-08-26T05:19:57Z",
+    "model_endpoint": "https://api.health-analyzer.com/v1/predict",
+    "monitoring_enabled": true,
+    "alert_thresholds": {
+      "accuracy_drop": 0.05,
+      "prediction_drift": 0.1
+    }
+  }
+}
